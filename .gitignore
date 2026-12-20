@@ -1,0 +1,21 @@
+# local demo state: generated testnet keys, deployment info, off-chain notes
+var/
+.env
+*.local.json
+
+# Rust / build output
+target/
+contracts/**/target/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

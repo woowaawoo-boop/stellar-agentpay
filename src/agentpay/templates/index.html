@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentPay — Optimistic micro-escrow for AI agents on Stellar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='10' fill='%2322d3ee'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='12' fill='none' stroke='%238b5cf6' stroke-width='4' transform='rotate(-28 32 32)'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="32" cy="32" rx="27" ry="11" fill="none" stroke="url(#orbitGrad)" stroke-width="4" transform="rotate(-28 32 32)"/>
+        <ellipse cx="32" cy="32" rx="27" ry="11" fill="none" stroke="url(#orbitGrad)" stroke-width="2" opacity=".45" transform="rotate(32 32 32)"/>
+        <circle cx="32" cy="32" r="9" fill="#22d3ee"/>
+        <circle cx="55" cy="20" r="3.4" fill="#f0abfc"/>
+      </svg>
+      <div>
+        <div class="brand-name">Agent<span>Pay</span></div>
+        <div class="brand-tag">Optimistic micro-escrow for AI-agent work on Stellar</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="pill pill-network" id="network-pill"><span class="dot"></span><span id="network-label">Stellar Testnet</span></span>
+      <button class="contract-chip" id="contract-chip" title="Copy contract ID">
+        <span class="mono" id="contract-short">loading…</span>
+        <span class="chip-copy">copy</span>
+      </button>
+      <a class="icon-btn" id="contract-link" href="#" target="_blank" rel="noopener" title="View contract on Stellar Expert">↗</a>
+      <button class="icon-btn" id="refresh-btn" title="Refresh state">⟳</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-label">Escrowed volume</div>
+        <div class="stat-value"><span id="stat-volume">–</span><small> XLM</small></div>
+        <div class="stat-sub"><span id="stat-jobs">0</span> jobs created on-chain</div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-label">Released to agents</div>
+        <div class="stat-value"><span id="stat-released">–</span><small> XLM</small></div>
+        <div class="stat-sub"><span id="stat-completed">0</span> jobs settled to the agent</div>
+      </div>
+      <div class="stat-card accent-cyan">
+        <div class="stat-label">Locked in escrow now</div>
+        <div class="stat-value"><span id="stat-locked">–</span><small> XLM</small></div>
+        <div class="stat-sub">contract SAC balance · live</div>
+      </div>
+      <div class="stat-card accent-rose">
+        <div class="stat-label">Disputes / refunds</div>
+        <div class="stat-value"><span id="stat-disputed">0</span><small> disputed</small></div>
+        <div class="stat-sub"><span id="stat-refunded">0</span> jobs refunded to clients</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="jobs-col">
+        <div class="section-head">
+          <h2>Escrow jobs</h2>
+          <div class="section-meta">
+            <span class="live-dot"></span> live from Soroban
+            <span class="sep">·</span> chain time <span id="chain-time" class="mono">–</span>
+          </div>
+        </div>
+        <div id="jobs" class="jobs">
+          <div class="empty">Loading jobs from the Stellar Testnet…</div>
+        </div>
+      </section>
+
+      <aside class="side-col">
+        <section class="panel">
+          <h3 class="panel-title">New escrow job</h3>
+          <p class="panel-hint">The client locks XLM against a SHA-256 commitment of the task spec. The agent is paid when the deliverable is approved — or automatically after the review window.</p>
+          <form id="create-form" autocomplete="off">
+            <label class="field">
+              <span>Task spec</span>
+              <textarea id="f-spec" rows="3" maxlength="4000" placeholder="e.g. Translate 120 product review sentences KO→EN with the glossary in attachment A" required></textarea>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Amount (XLM)</span>
+                <input id="f-amount" type="number" min="0.1" step="0.1" value="1.5" required>
+              </label>
+              <label class="field">
+                <span>Deadline (min)</span>
+                <input id="f-deadline" type="number" min="1" max="43200" step="1" value="60" required>
+              </label>
+              <label class="field">
+                <span>Review (s)</span>
+                <input id="f-review" type="number" min="1" max="2592000" step="1" value="60" required>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="create-btn">
+              <span class="btn-icon">⬡</span> Lock XLM in escrow
+            </button>
+            <div class="form-msg" id="create-msg"></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">Demo accounts <span class="badge">testnet only</span></h3>
+          <div id="accounts" class="accounts"></div>
+          <p class="panel-hint small">Keys are generated locally into <code>var/demo-keys.json</code> (git-ignored) and funded by Friendbot. No wallet extension needed.</p>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">On-chain activity</h3>
+          <div id="events" class="events"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <span>AgentPay · Soroban contract <span class="mono" id="foot-contract">–</span> · MIT License</span>
+      <span>Built for <strong>Stellar Hacks: Full Orbit</strong></span>
+    </footer>
+  </main>
+
+  <dialog id="note-dialog" class="dialog">
+    <form method="dialog" id="note-form">
+      <h3 id="dialog-title">Add a note</h3>
+      <p class="panel-hint" id="dialog-hint"></p>
+      <textarea id="dialog-text" rows="3" placeholder="Optional note — stored off-chain and committed as a SHA-256 hash"></textarea>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" formnovalidate>Cancel</button>
+        <button value="ok" class="btn btn-primary" id="dialog-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

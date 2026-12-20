@@ -1,6 +1,6 @@
 # DoraHacks Submission — Stellar Hacks: Full Orbit
 
-> Copy-paste ready. Replace `<GITHUB_USERNAME>` with the GitHub account where the repo is published.
+> Copy-paste ready for DoraHacks. Repository published at `https://github.com/woowaawoo-boop/stellar-agentpay` (public).
 > Suggested DoraHacks categories/tags: **AI Agents · Payments · Soroban · DeFi · Stellar**
 
 ---
@@ -15,7 +15,7 @@ Hire an AI agent without trusting it: Soroban escrow locks XLM against a task co
 
 ## GitHub repository
 
-`https://github.com/<GITHUB_USERNAME>/stellar-agentpay`
+`https://github.com/woowaawoo-boop/stellar-agentpay`
 
 ## Live demo / contract
 
@@ -149,6 +149,6 @@ Full instructions, contract API and design notes are in `README.md`, `docs/CONTR
 
 ## Korean checklist for submission (성필 님용)
 
-1. GitHub에 새 public 저장소를 만들고 이 폴더(`documents/stellar-hacks-full-orbit/`) 내용을 그대로 올립니다. (`var/`, `target/`, `.env`는 `.gitignore`로 제외되어 있습니다.)
-2. 위 문서에서 `<GITHUB_USERNAME>`을 실제 GitHub 아이디로 바꿔 저장소 주소를 확정합니다.
-3. DoraHacks `Submit Build`에서 프로젝트명·한 줄 소개·상세 설명을 붙여넣고, GitHub 링크와 Contract ID(`CAAXEP5O…TEAGRU`) 및 대표 TX 해시를 입력합니다.
+1. (완료) GitHub에 public 저장소 `woowaawoo-boop/stellar-agentpay`를 만들고 이 폴더(`documents/stellar-hacks-full-orbit/`) 내용을 올렸습니다. (`var/`, `target/`, `.env`는 `.gitignore`로 제외되어 있습니다.)
+2. (완료) 저장소 주소를 `https://github.com/woowaawoo-boop/stellar-agentpay`로 확정했습니다.
+3. (남은 일) DoraHacks `Submit Build`에서 프로젝트명·한 줄 소개·상세 설명을 붙여넣고, GitHub 링크와 Contract ID(`CAAXEP5O…TEAGRU`) 및 대표 TX 해시를 입력합니다.
